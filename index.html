@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<title>MATINING FAMILY 360 Flashcards</title>
+<style>
+:root{--green:#173d35;--mint:#dff3e9;--paper:#f5f8f6;--ink:#18332b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--green);color:white;padding:24px 18px;text-align:center}
+header h1{font-size:23px;margin:0 0 7px}header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:620px;margin:20px auto;padding:0 14px}
+.panel{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 20px #173d3512}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#587066;margin-bottom:10px}
+.track{height:7px;background:#e4ece7;border-radius:8px;overflow:hidden;margin-bottom:16px}
+#bar{height:100%;width:10%;background:#269568;transition:width .2s}
+.card{min-height:245px;border:0;border-radius:16px;background:var(--green);color:white;width:100%;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.card.answer{background:var(--mint);color:var(--green)}
+.tag{font-size:12px;font-weight:bold;letter-spacing:1px;opacity:.8;margin-bottom:18px}
+#cardText{font-size:24px;line-height:1.35;font-weight:700}
+.hint{font-size:12px;margin-top:20px;opacity:.8}
+.controls{display:flex;gap:8px;margin-top:14px}
+button{font-size:14px;border:0;border-radius:11px;padding:12px 14px;cursor:pointer}
+.controls button{flex:1;background:#eaf1ed;color:var(--ink);font-weight:bold}
+.controls .primary{background:var(--green);color:white}
+.controls button:disabled{opacity:.35;cursor:not-allowed}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.dots button{width:35px;height:35px;padding:0;background:#edf2ef;color:var(--ink)}
+.dots button.active{background:var(--green);color:white}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions button{background:#edf2ef;color:var(--ink);flex:1}
+.note{font-size:13px;line-height:1.5;color:#53685f;margin:15px 2px}
+footer{text-align:center;color:#6b7c74;font-size:12px;padding:18px}
+@media(max-width:380px){#cardText{font-size:21px}.controls button{padding:11px 7px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><h1>❤️ MATINING FAMILY 360</h1><p>ISANG PAMILYANG MAY IISANG PINAGMULAN</p></header>
+<main>
+<div class="panel">
+<div class="meta"><span id="counter">CARD 1 OF 10</span><span id="progress">0% reviewed</span></div>
+<div class="track"><div id="bar"></div></div>
+<button class="card" id="card" aria-label="Tap para makita ang sagot">
+<span class="tag" id="tag">FRONT • QUESTION</span>
+<span id="cardText">Ano ang MATINING FAMILY 360?</span>
+<span class="hint" id="hint">TAP CARD PARA MAKITA ANG SAGOT</span>
+</button>
+<div class="controls">
+<button id="prev">← Previous</button><button id="flip" class="primary">Ipakita ang sagot</button><button id="next">Next →</button>
+</div>
+<div class="dots" id="dots"></div>
+<div class="actions">
+<button id="review">✓ Mark as reviewed</button>
+<button id="reset">Reset progress</button>
+</div>
+</div>
+<p class="note"><b>Paano gamitin:</b> Basahin ang tanong, i-tap ang card o “Ipakita ang sagot,” pagkatapos ay pindutin ang Next. Walang score at walang pressure. Ang progress ay naka-save lamang sa browser ng device na ito.</p>
+<div class="panel">
+<b>❤️ Apat na mungkahing prayoridad</b>
+<p>A. 🌳 MATINING FAMILY TREE</p>
+<p>B. 📜 FAMILY HISTORY</p>
+<p>C. 📂 APOLONIO LAND DOCUMENT VERIFICATION</p>
+<p>D. ❤️ FAMILY REUNION &amp; CONNECTION</p>
+<p style="font-size:13px">Maaaring mag-reply ng A, B, C, D o sariling mungkahi sa Family GC.</p>
+</div>
+</main>
+<footer>Katotohanan • Respeto • Transparency • Pagtutulungan</footer>
+<script>
+const cards=[
+["Ano ang MATINING FAMILY 360?","Isang family initiative na naglalayong pag-isahin at kilalanin ang ating pamilya."],
+["Ano ang pangunahing layunin nito?","Makilala ang pamilya, maitala ang family history at ma-verify ang mahahalagang dokumento."],
+["Sino si Lolo Apolonio Libutan Matining?","Ang ating ninunong pinagmulan na kaugnay ng family heritage at land-document verification."],
+["Ano ang MATINING FAMILY TREE?","Talaan ng ating mga ninuno, kamag-anak at mga sumunod na henerasyon."],
+["Ano ang FAMILY HISTORY?","Mga kuwento, alaala, mahahalagang pangyayari at kasaysayan ng pamilya."],
+["Ano ang APOLONIO LAND DOCUMENT VERIFICATION?","Paghahanap at pag-verify ng mga dokumentong may kaugnayan sa lupa ni Lolo Apolonio."],
+["Ano ang layunin ng FAMILY REUNION & CONNECTION?","Muling pag-uugnayin ang mga kamag-anak at palakasin ang samahan."],
+["Kailangan bang malaman agad ang lahat?","Hindi. Unti-unti nating bubuuin at ibe-verify ang ating family history."],
+["Ano ang mahahalagang prinsipyo ng proyekto?","Katotohanan, respeto, transparency at pagtutulungan."],
+["Paano makikilahok ang isang kamag-anak?","Pumili ng A, B, C o D, o magbigay ng mungkahi. Walang obligasyon at walang pressure."]
+];
+let index=0,flipped=false,reviewed=new Set();
+const $=id=>document.getElementById(id);
+function render(){
+$("counter").textContent=`CARD ${index+1} OF ${cards.length}`;
+$("progress").textContent=`${reviewed.size}/${cards.length} reviewed`;
+$("bar").style.width=`${(index+1)/cards.length*100}%`;
+$("card").classList.toggle("answer",flipped);
+$("tag").textContent=flipped?"BACK • ANSWER":"FRONT • QUESTION";
+$("cardText").textContent=cards[index][flipped?1:0];
+$("hint").textContent=flipped?"TAP PARA BUMALIK SA TANONG":"TAP CARD PARA MAKITA ANG SAGOT";
+$("flip").textContent=flipped?"Balik sa tanong":"Ipakita ang sagot";
+$("prev").disabled=index===0;$("next").disabled=index===cards.length-1;
+$("review").textContent=reviewed.has(index)?"✓ Reviewed":"✓ Mark as reviewed";
+$("dots").innerHTML="";
+cards.forEach((c,i)=>{let b=document.createElement("button");b.textContent=i+1;b.className=i===index?"active":"";b.setAttribute("aria-label","Card "+(i+1));b.onclick=()=>{index=i;flipped=false;render()};$("dots").appendChild(b)});
+}
+function flip(){flipped=!flipped;render()}
+$("card").onclick=flip;$("flip").onclick=flip;
+$("prev").onclick=()=>{if(index>0){index--;flipped=false;render()}};
+$("next").onclick=()=>{if(index<cards.length-1){index++;flipped=false;render()}};
+$("review").onclick=()=>{reviewed.add(index);render()};
+$("reset").onclick=()=>{if(confirm("I-reset ang reviewed progress sa device na ito?")){reviewed.clear();render()}};
+render();
+</script>
+</body></html>
